@@ -1,14 +1,13 @@
 # Changelog
 
 ## 2026-11-29
-- New world, **9th round**, a Batman homage (`tools/worlds/ninth.mjs`, `assets/ninth-*.svg`):
-  - The header is the caped profile against a red sun, turned into ASCII, with "Adam Allouche" and "dev · data · open to work-study 2027".
-  - The footer is the white-eyed close-up in ASCII.
-  - Dividers:
-    - The bat signal sweeping over rainy gothic rooftops.
-    - The stormy city with the signal in the clouds and a caped figure on a tower.
-  - New `tools/image_cells.py` (Pillow) turns a picture into ASCII cells (`tools/art/*.json`) that the build reads. The source pictures stay out of git (`tools/art-src/`).
-  - Not on the profile yet (README.md is still meadow).
+- **The profile README is now the 9th round page** (a Batman homage), replacing meadow:
+  - The header is the caped profile from the 90s animated show, turned into ASCII, on the right. On the left is an info panel: "Adam / Allouche" in ASCII, dev · data, BUT Informatique · IUT Toulouse, "open to work-study from February 2027", and blinking yellow panel lights.
+  - The links are chunky black-and-yellow buttons: MusicMax users, MeetTogether users, LinkedIn, Buy me a coffee.
+  - Section titles are Batcomputer-style strips (what I've built, what I use, right now). The footer is the white-eyed close-up in ASCII.
+  - Removed from the page: the middle images, "pick a world", "want a README like this?" and the "every picture is code" line. The other worlds are still built as previews.
+- New `tools/image_cells.py` (Pillow) turns a picture into ASCII cells (`tools/art/*.json`) that the build reads. The source pictures stay out of git (`tools/art-src/`).
+- The MeetTogether count lives in one constant, `MEET_USERS`, in `tools/readmes.mjs`. "Effortcam" is now "EffortCam".
 
 ## 2026-11-23
 - The MeetTogether badge now shows its user count ("MeetTogether users 5"), typed in by hand, in place of the plain "Chrome Web Store" badge.

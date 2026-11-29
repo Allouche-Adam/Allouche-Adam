@@ -1,12 +1,18 @@
 # Decisions
 
-## 2026-11-29 — 9th round world is a Batman homage
-- **Chosen:** header and footer are two frames of the 90s animated Batman (Adam's pick) turned into ASCII by `tools/image_cells.py`. The dividers are a Gotham-style night with the real bat emblem in the signal and a caped figure on a rooftop.
-- **Why:** Adam's new persona, "9th round"; he wants the Batman feel and accepts the trademark risk of the bat emblem on a public page. **Rejected:** IX in the signal instead of the bat (a first version; Adam wanted Batman).
-- **Affects:** this is the one exception to "no copyrighted art" (see the 2026-11-17 entry) and to "everything is drawn by code" (the header and footer start from pictures). The source frames are not committed (`tools/art-src/`), only their ASCII. If DC ever complains, replace `tools/art/*.json` and `batPts`.
+## 2026-11-29 — The profile is the 9th round page, a Batman homage
+- **Chosen:** README.md = `ninthPage` in `tools/readmes.mjs` (MAIN = "ninth"):
+  - The header and footer are two frames of the 90s animated Batman (Adam's pick), turned into ASCII by `tools/image_cells.py`.
+  - The header has an info panel.
+  - The links are black/yellow for-the-badge buttons.
+  - Section titles are SVG strips.
+  - There are no middle images and no "pick a world".
+- **Why:** Adam's new persona ("9th round"). He wants the Batman feel and a page that looks unique; GitHub strips CSS and JS, so the look has to come from SVG images while the project list stays real text, so its links work. He accepts the copyright/trademark risk on a public page.
+- **Rejected:** a Gotham city made of shapes with the bat signal (first version, replaced by the frames); IX in the signal; a full-HTML README (GitHub won't render it).
+- **Affects:** this replaces "Meadow is the main README" (2026-11-21) and "Ocean is the main README" (2026-11-17). It is the exception to "everything is SVG made by code" (the header and footer start from pictures) and to "no copyrighted art". The source frames are not committed, only their ASCII. If DC ever complains, replace `tools/art/*.json`. The MeetTogether count is now one constant, `MEET_USERS`, in `tools/readmes.mjs` (still typed by hand).
 
 ## 2026-11-23 — MeetTogether user count is typed in by hand
-- **Chosen:** a static shields.io badge (`MeetTogether users-5`), the same style as the live MusicMax one. Update the number by hand in `tools/readmes.mjs` and `README.md`.
+- **Chosen:** a static shields.io badge (`MeetTogether users-5`), the same style as the live MusicMax one. Update the number by hand in `MEET_USERS` (`tools/readmes.mjs`), then run `npm run readmes`.
 - **Why:** the store hides 18+ listings from anyone who isn't logged in (it serves an empty page), so shields.io's live `chrome-web-store/users` badge only says "not found". **Rejected:** the live badge (can't work); a hand-made SVG file (another file to keep in sync, and it doesn't match the other badges); scraping while logged in (would mean storing a Google login in CI).
 
 ## 2026-11-21 — Meadow is the main README

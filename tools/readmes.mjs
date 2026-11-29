@@ -3,6 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+const MEET_USERS = 5; // typed by hand: the store hides this listing from the badge service
+
 const img = (file, alt, base) => `<img src="${base}assets/${file}" alt="${alt}" width="100%">`;
 
 // The page content, split in parts so pictures can go between them.
@@ -17,13 +19,11 @@ I want to truly understand what I build and get good at it: someone who can take
 🎯 **Open to a work-study position (alternance)** in development, data or databases from **February 2027**,
 in or around Toulouse.
 
-<a href="https://chromewebstore.google.com/detail/musicmax/ofhnlejlgcdpbbcbchlgeoeiljaageij"><img src="https://img.shields.io/chrome-web-store/users/ofhnlejlgcdpbbcbchlgeoeiljaageij?style=flat-square&label=MusicMax%20users&color=1DB954" alt="MusicMax users"></a>&nbsp;<a href="https://chromewebstore.google.com/detail/dclibfnmfmaiholhdilomkgdadganfmo"><img src="https://img.shields.io/badge/MeetTogether%20users-5-5CC8FF?style=flat-square" alt="MeetTogether users: 5"></a>&nbsp;<a href="https://www.linkedin.com/in/adam-allouche/"><img src="https://img.shields.io/badge/LinkedIn-adam--allouche-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>&nbsp;<a href="https://buymeacoffee.com/thock"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-thock-FFC93C?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
+<a href="https://chromewebstore.google.com/detail/musicmax/ofhnlejlgcdpbbcbchlgeoeiljaageij"><img src="https://img.shields.io/chrome-web-store/users/ofhnlejlgcdpbbcbchlgeoeiljaageij?style=flat-square&label=MusicMax%20users&color=1DB954" alt="MusicMax users"></a>&nbsp;<a href="https://chromewebstore.google.com/detail/dclibfnmfmaiholhdilomkgdadganfmo"><img src="https://img.shields.io/badge/MeetTogether%20users-${MEET_USERS}-5CC8FF?style=flat-square" alt="MeetTogether users: ${MEET_USERS}"></a>&nbsp;<a href="https://www.linkedin.com/in/adam-allouche/"><img src="https://img.shields.io/badge/LinkedIn-adam--allouche-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>&nbsp;<a href="https://buymeacoffee.com/thock"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-thock-FFC93C?style=flat-square&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
 
 </div>`;
 
-const PROJECTS = (base) => `### what I've built
-
-<table>
+const PROJECT_TABLE = (base) => `<table>
 <tr>
 <td width="50%" valign="top">
 
@@ -37,7 +37,7 @@ Lyrics for the songs Spotify Web is missing: synced, karaoke, translations. Chro
 
 <img src="https://raw.githubusercontent.com/Allouche-Adam/EffortCam/main/docs/logo.png" width="40" align="left" alt="">
 
-**[Effortcam](https://github.com/Allouche-Adam/EffortCam)**<br>
+**[EffortCam](https://github.com/Allouche-Adam/EffortCam)**<br>
 Proof of effort: a timelapse screen recorder + focus timer for Windows. Ends every session with a video of how long you really worked.
 
 </td>
@@ -79,17 +79,24 @@ Turn pictures, GIFs, videos or your webcam into colored, animated ASCII art. Fre
 </td>
 </tr>
 </table>`;
+const PROJECTS = (base) => `### what I've built
+
+${PROJECT_TABLE(base)}`;
+
+const USE = `**data:** \`SQL\` \`PL/SQL\` \`PostgreSQL\` \`Oracle APEX\` \`Python\`<br>
+**dev:** \`Java\` \`JavaScript\` \`TypeScript\` \`Next.js\` \`Node.js\` \`Supabase\` \`WebRTC\` \`Playwright\`<br>
+**tools:** \`Git\` \`Vercel\` \`Claude Code\``;
+
+const NOW = `- 🧪 building **SkillSwiper**: helps anyone (not just developers) find and install AI tools through short videos and plain-language search
+- 📚 writing down every decision, so I understand my own code`;
 
 const STACK = `### what I use
 
-**data:** \`SQL\` \`PL/SQL\` \`PostgreSQL\` \`Oracle APEX\` \`Python\`<br>
-**dev:** \`Java\` \`JavaScript\` \`TypeScript\` \`Next.js\` \`Node.js\` \`Supabase\` \`WebRTC\` \`Playwright\`<br>
-**tools:** \`Git\` \`Vercel\` \`Claude Code\`
+${USE}
 
 ### right now
 
-- 🧪 building **SkillSwiper**: helps anyone (not just developers) find and install AI tools through short videos and plain-language search
-- 📚 writing down every decision, so I understand my own code`;
+${NOW}`;
 
 // For visitors who want a page like this one.
 const MAKE_YOUR_OWN = (base) => `### want a README like this?
@@ -125,6 +132,32 @@ ${scene(k, "footer", `${w.alt}, footer`, base)}
 
 </details>`).join("\n")}`;
 
+// ---------------- 9th round: the main profile page ----------------
+// Batman homage (tools/worlds/ninth.mjs). Links are chunky black/yellow buttons.
+const button = (href, label, message, logo = "") =>
+  `<a href="${href}"><img src="https://img.shields.io/badge/${encodeURIComponent(label.replace(/-/g, "--"))}-${encodeURIComponent(message.replace(/-/g, "--"))}-FFD84A?style=for-the-badge&labelColor=0B1030${logo ? `&logo=${logo}&logoColor=FFD84A` : ""}" alt="${label}: ${message}"></a>`;
+const NINTH_INTRO = `<div align="center">
+
+Second-year computer science student (BUT Informatique, data track) at IUT Toulouse.<br>
+I build things for **real users**, especially for a niche of people who think like me.<br>
+I want to truly understand what I build and get good at it: someone who can take on hard problems that keep the brain busy.
+
+<a href="https://chromewebstore.google.com/detail/musicmax/ofhnlejlgcdpbbcbchlgeoeiljaageij"><img src="https://img.shields.io/chrome-web-store/users/ofhnlejlgcdpbbcbchlgeoeiljaageij?style=for-the-badge&label=MusicMax%20users&color=FFD84A&labelColor=0B1030&logo=googlechrome&logoColor=FFD84A" alt="MusicMax users"></a>&nbsp;${button("https://chromewebstore.google.com/detail/dclibfnmfmaiholhdilomkgdadganfmo", "MeetTogether users", String(MEET_USERS), "googlechrome")}&nbsp;${button("https://www.linkedin.com/in/adam-allouche/", "LinkedIn", "adam-allouche", "linkedin")}&nbsp;${button("https://buymeacoffee.com/thock", "Buy me a coffee", "thock", "buymeacoffee")}
+
+</div>`;
+
+export function ninthPage(base) {
+  const a = (f, alt) => img(f, alt, base);
+  return page(base, [
+    a("ninth-header.svg", "Adam Allouche: dev and data, BUT Informatique at IUT Toulouse, open to work-study from February 2027, next to a caped silhouette in profile"),
+    NINTH_INTRO,
+    a("ninth-title-built.svg", "what I've built"), PROJECT_TABLE(base),
+    a("ninth-title-stack.svg", "what I use"), USE,
+    a("ninth-title-now.svg", "right now"), NOW,
+    a("ninth-footer.svg", "a masked caped hero with glowing white eyes"),
+  ]);
+}
+
 export function build(base = "../") {
   const out = {};
   for (const [k, w] of Object.entries(WORLDS)) {
@@ -138,6 +171,7 @@ export function build(base = "../") {
     scene("midnight", "div1", "a purple dusk over the city", base), STACK,
     scene("meadow", "footer", "a meadow with a tree whose apple falls", base), PICK(base), MAKE_YOUR_OWN(base), CREDIT(base),
   ]);
+  out.ninth = ninthPage(base);
   return out;
 }
 
@@ -148,8 +182,8 @@ if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}`) {
     fs.writeFileSync(path.join(dir, `${k}.md`), md);
     console.log(`  previews/${k}.md`);
   }
-  // The real profile page: the version picked (change MAIN to switch worlds).
-  const MAIN = "meadow";
+  // The real profile page: the version picked (change MAIN to switch).
+  const MAIN = "ninth";
   fs.writeFileSync(path.join(import.meta.dirname, "..", "README.md"), build("")[MAIN]);
   console.log(`  README.md = ${MAIN}`);
 }
