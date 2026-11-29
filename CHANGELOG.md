@@ -2,7 +2,8 @@
 
 ## 2026-11-29
 - **The profile README is now the 9th round page** (a Batman homage), replacing meadow:
-  - The header is the caped profile from the 90s animated show, turned into ASCII, on the right. On the left is an info panel: "Adam / Allouche" in ASCII, dev · data, BUT Informatique · IUT Toulouse, "open to work-study from February 2027", and blinking yellow panel lights.
+  - The header has "Adam Allouche" big on one line across the top in ASCII, like the other worlds, with "dev · data · open to work-study 2027" under it.
+  - Below the name, the caped profile from the 90s animated show (in ASCII) is on the right. An info panel on the left shows BUT Informatique · data track, IUT Toulouse, and "open to work-study from February 2027", with blinking yellow panel lights.
   - The links are chunky black-and-yellow buttons: MusicMax users, MeetTogether users, LinkedIn, Buy me a coffee.
   - Section titles are Batcomputer-style strips (what I've built, what I use, right now). The footer is the white-eyed close-up in ASCII.
   - Removed from the page: the middle images, "pick a world", "want a README like this?" and the "every picture is code" line. The other worlds are still built as previews.

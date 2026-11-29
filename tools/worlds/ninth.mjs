@@ -4,7 +4,7 @@
 // white-eyed close-up. Section titles are small Batcomputer-style strips.
 import fs from "node:fs";
 import path from "node:path";
-import { svgDoc, asciiName, waveCss, charLine, MONO, NAME } from "../lib.mjs";
+import { svgDoc, asciiName, waveCss, tagline, charLine, MONO, NAME } from "../lib.mjs";
 
 const W = 900, BLUE = "#7F9BFF", PALE = "#E8EEFF", YELLOW = "#FFD84A";
 const UI = (size, color, extra = "") => `fill="${color}" style="font-family:ui-monospace,Consolas,Menlo,monospace;font-size:${size}px;letter-spacing:3px;font-weight:600${extra}"`;
@@ -25,24 +25,23 @@ const LIGHTS_CSS = `@keyframes lamp{0%,100%{opacity:.35}30%,60%{opacity:1}}.lamp
 const lights = (x, y) => [0, 1, 2].map((i) => `<ellipse class="lamp" cx="${x + i * 26}" cy="${y}" rx="9" ry="6" fill="${YELLOW}" style="animation-delay:${i * 0.4}s"/>`).join("");
 
 export function header() {
-  const H = 440, imgX = 350;
-  // the name on two lines ("Adam" / "Allouche") so it can be big enough to read in the narrow panel
-  const [first, last] = NAME.split(" ");
-  const n1 = asciiName({ text: first, cx: 172, baseline: 92, size: 92, maxW: 300, color: PALE });
-  const n2 = asciiName({ text: last, cx: 172, baseline: 160, size: 92, maxW: 300, color: PALE, delayStep: 0.11 });
+  // the name big on one line across the top (like the other worlds), the tagline under it,
+  // then the info panel (left) and the picture (right) below
+  const H = 640, imgX = 350, imgY = 200;
+  const nm = asciiName({ text: NAME, cx: W / 2, baseline: 140, size: 150, maxW: 840, color: PALE });
   const line = (y, s, color = BLUE, size = 11) => `<text x="28" y="${y}" ${UI(size, color)}>${s}</text>`;
   return svgDoc({
     w: W, h: H, label: `${NAME}: dev and data, BUT Informatique at IUT Toulouse, open to work-study from February 2027. A caped silhouette in profile, Batman-style.`,
     defs: `<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>`,
     css: waveCss(PALE, YELLOW, 8, 3.6) + LIGHTS_CSS + `text{${MONO}}`,
-    body: `<rect width="${W}" height="${H}" fill="#000"/>${picture(art("batcomputer"), imgX, 0, 3.6, 6)}
-<rect x="${imgX - 2}" width="200" height="${H}" fill="url(#fade)"/>
-${n1.svg}${n2.svg}
-${line(200, "DEV · DATA")}${line(222, "BUT INFORMATIQUE · IUT TOULOUSE")}
-<rect x="28" y="242" width="290" height="2" fill="#1E2A5A"/>
-${line(274, "OPEN TO WORK-STUDY", YELLOW, 13)}${line(298, "FROM FEBRUARY 2027", YELLOW, 13)}
-${lights(37, 350)}<rect x="118" y="340" width="6" height="22" fill="${BLUE}"/><rect x="132" y="340" width="6" height="22" fill="${BLUE}"/>
-${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${28 + i * 16}" y="382" width="8" height="10" fill="#3D5AC8"/>`).join("")}`,
+    body: `<rect width="${W}" height="${H}" fill="#000"/>${picture(art("batcomputer"), imgX, imgY, 3.6, 6)}
+<rect x="${imgX - 2}" y="${imgY}" width="200" height="${H - imgY}" fill="url(#fade)"/>
+${nm.svg}${tagline("dev · data · open to work-study 2027", W / 2, 192, "#B8C4E8", "#000")}
+${line(290, "BUT INFORMATIQUE · DATA TRACK")}${line(314, "IUT TOULOUSE")}
+<rect x="28" y="336" width="290" height="2" fill="#1E2A5A"/>
+${line(370, "OPEN TO WORK-STUDY", YELLOW, 13)}${line(394, "FROM FEBRUARY 2027", YELLOW, 13)}
+${lights(37, 450)}<rect x="118" y="440" width="6" height="22" fill="${BLUE}"/><rect x="132" y="440" width="6" height="22" fill="${BLUE}"/>
+${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${28 + i * 16}" y="482" width="8" height="10" fill="#3D5AC8"/>`).join("")}`,
   });
 }
 
