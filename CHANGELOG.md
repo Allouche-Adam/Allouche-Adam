@@ -1,9 +1,11 @@
 # Changelog
 
 ## 2026-11-29
-- New world, **9th round** (`tools/worlds/ninth.mjs`, `assets/ninth-*.svg`):
-  - The header is a black night sky with "9th round" in ASCII and a yellow ASCII signal light with "IX" cut out of it. A searchlight beam points at the signal, which flickers into slow drifting clouds.
-  - Divider 1 is the signal sweeping across the sky. Divider 2 is the signal alone. The footer reads "see you next round".
+- New world, **9th round**, a Batman homage (`tools/worlds/ninth.mjs`, `assets/ninth-*.svg`):
+  - A stormy gothic city at night: two skyline layers with spires and lit windows, rain, and lightning flashes.
+  - The ASCII bat signal is projected into storm clouds by a rooftop searchlight, and a caped figure crouches on a tower.
+  - "9th round" in ASCII.
+  - Divider 1 is the signal sweeping over the rooftops, divider 2 is the city without the name, and the footer reads "see you next round".
   - Not on the profile yet (README.md is still meadow).
 
 ## 2026-11-23
