@@ -4,7 +4,7 @@
 // white-eyed close-up. Section titles are small Batcomputer-style strips.
 import fs from "node:fs";
 import path from "node:path";
-import { svgDoc, asciiName, waveCss, tagline, charLine, MONO, NAME } from "../lib.mjs";
+import { hash, svgDoc, asciiName, waveCss, tagline, charLine, MONO, NAME } from "../lib.mjs";
 
 const W = 900, BLUE = "#7F9BFF", PALE = "#E8EEFF", YELLOW = "#FFD84A";
 const UI = (size, color, extra = "") => `fill="${color}" style="font-family:ui-monospace,Consolas,Menlo,monospace;font-size:${size}px;letter-spacing:3px;font-weight:600${extra}"`;
@@ -24,6 +24,19 @@ function picture(data, x0, y0, cw, lh) {
 const LIGHTS_CSS = `@keyframes lamp{0%,100%{opacity:.35}30%,60%{opacity:1}}.lamp{animation:lamp 2.4s ease-in-out infinite}`;
 const lights = (x, y) => [0, 1, 2].map((i) => `<ellipse class="lamp" cx="${x + i * 26}" cy="${y}" rx="9" ry="6" fill="${YELLOW}" style="animation-delay:${i * 0.4}s"/>`).join("");
 
+// Weather: rain streaks in a strip that loops downwards (two copies stacked, so the loop
+// has no gap), plus a lightning flash every few seconds (a double flicker, like the real thing).
+function rain(w, h, n, seed) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const x = hash(i, 1, seed) * (w + 80), y = hash(i, 2, seed) * h, len = 9 + hash(i, 3, seed) * 8;
+    s += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - len * 0.28).toFixed(0)}" y2="${(y + len).toFixed(0)}"/>`;
+  }
+  return `<g class="rain" stroke="#9FB2E0" stroke-width="1.1" opacity=".38"><g>${s}</g><g transform="translate(0,-${h})">${s}</g></g>`;
+}
+const WEATHER_CSS = (h) => `@keyframes rain{from{transform:translate(0,0)}to{transform:translate(-${Math.round(h * 0.28)}px,${h}px)}}.rain{animation:rain .75s linear infinite}
+@keyframes flash{0%,90%,100%{opacity:0}91%{opacity:.32}92.5%{opacity:0}94%{opacity:.2}96%{opacity:0}}.flash{animation:flash 8s linear infinite}`;
+
 export function header() {
   // A wide strip: the name big on one line on the left, side by side with the picture on
   // the right; tagline and info under the name.
@@ -33,13 +46,13 @@ export function header() {
   return svgDoc({
     w: HW, h: H, label: `${NAME}: dev and data, BUT Informatique at IUT Toulouse, open to work-study from February 2027. A caped silhouette in profile, Batman-style.`,
     defs: `<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>`,
-    css: waveCss(PALE, YELLOW, 8, 3.6) + LIGHTS_CSS + `text{${MONO}}`,
-    body: `<rect width="${HW}" height="${H}" fill="#000"/>${picture(art("batcomputer"), imgX, 0, 3.6, 6)}
+    css: waveCss(PALE, YELLOW, 8, 3.6) + LIGHTS_CSS + WEATHER_CSS(H) + `text{${MONO}}`,
+    body: `<rect width="${HW}" height="${H}" fill="#000"/><rect class="flash" width="${HW}" height="${H}" fill="#C8D4FF"/>${picture(art("batcomputer"), imgX, 0, 3.6, 6)}
 <rect x="${imgX - 2}" width="200" height="${H}" fill="url(#fade)"/>
 ${nm.svg}${tagline("dev · data · open to work-study 2027", cx, 222, "#B8C4E8", "#000").replace("font-size:13px", "font-size:17px")}
 <rect x="${cx - 220}" y="252" width="440" height="2" fill="#1E2A5A"/>
 ${line(290, "BUT INFORMATIQUE · DATA TRACK · IUT TOULOUSE")}${line(322, "OPEN TO WORK-STUDY · FROM FEBRUARY 2027", YELLOW, 15)}
-${lights(cx - 26, 370)}`,
+${lights(cx - 26, 370)}${rain(HW, H, 220, 4)}`,
   });
 }
 
