@@ -142,7 +142,7 @@ Second-year computer science student (BUT Informatique, data track) at IUT Toulo
 I build things for **real users**, especially for a niche of people who think like me.<br>
 I want to truly understand what I build and get good at it: someone who can take on hard problems that keep the brain busy.
 
-<a href="https://chromewebstore.google.com/detail/musicmax/ofhnlejlgcdpbbcbchlgeoeiljaageij"><img src="https://img.shields.io/chrome-web-store/users/ofhnlejlgcdpbbcbchlgeoeiljaageij?style=for-the-badge&label=MusicMax%20users&color=FFD84A&labelColor=0B1030&logo=googlechrome&logoColor=FFD84A" alt="MusicMax users"></a>&nbsp;${button("https://chromewebstore.google.com/detail/dclibfnmfmaiholhdilomkgdadganfmo", "MeetTogether users", String(MEET_USERS), "googlechrome")}&nbsp;${button("https://www.linkedin.com/in/adam-allouche/", "LinkedIn", "adam-allouche", "linkedin")}&nbsp;${button("https://buymeacoffee.com/thock", "Buy me a coffee", "thock", "buymeacoffee")}
+<a href="https://chromewebstore.google.com/detail/musicmax/ofhnlejlgcdpbbcbchlgeoeiljaageij"><img src="https://img.shields.io/chrome-web-store/users/ofhnlejlgcdpbbcbchlgeoeiljaageij?style=for-the-badge&label=MusicMax%20users&color=FFD84A&labelColor=0B1030&logo=googlechrome&logoColor=FFD84A" alt="MusicMax users"></a>&nbsp;${button("https://chromewebstore.google.com/detail/dclibfnmfmaiholhdilomkgdadganfmo", "MeetTogether users", String(MEET_USERS), "googlechrome")}&nbsp;${button("https://www.linkedin.com/in/adam-allouche/", "LinkedIn", "adam-allouche", "linkedin")}&nbsp;${button("mailto:adam.allouche@proton.me", "Email", "adam.allouche@proton.me", "protonmail")}&nbsp;${button("https://buymeacoffee.com/thock", "Buy me a coffee", "thock", "buymeacoffee")}
 
 </div>`;
 
