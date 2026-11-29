@@ -35,7 +35,8 @@ function rain(w, h, n, seed) {
   return `<g class="rain" stroke="#9FB2E0" stroke-width="1.1" opacity=".38"><g>${s}</g><g transform="translate(0,-${h})">${s}</g></g>`;
 }
 const WEATHER_CSS = (h) => `@keyframes rain{from{transform:translate(0,0)}to{transform:translate(-${Math.round(h * 0.28)}px,${h}px)}}.rain{animation:rain .75s linear infinite}
-@keyframes flash{0%,90%,100%{opacity:0}91%{opacity:.32}92.5%{opacity:0}94%{opacity:.2}96%{opacity:0}}.flash{animation:flash 8s linear infinite}`;
+@keyframes flash{0%,90%,100%{opacity:0}91%{opacity:.28}92.5%{opacity:0}94%{opacity:.18}96%{opacity:0}}.flash{animation:flash 8s linear infinite}`;
+// The flash is drawn last, on top of everything (name, picture, rain), so one flash lights the whole header.
 
 export function header() {
   // A wide strip: the name big on one line on the left, side by side with the picture on
@@ -47,12 +48,13 @@ export function header() {
     w: HW, h: H, label: `${NAME}: dev and data, BUT Informatique at IUT Toulouse, open to work-study from February 2027. A caped silhouette in profile, Batman-style.`,
     defs: `<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>`,
     css: waveCss(PALE, YELLOW, 8, 3.6) + LIGHTS_CSS + WEATHER_CSS(H) + `text{${MONO}}`,
-    body: `<rect width="${HW}" height="${H}" fill="#000"/><rect class="flash" width="${HW}" height="${H}" fill="#C8D4FF"/>${picture(art("batcomputer"), imgX, 0, 3.6, 6)}
+    body: `<rect width="${HW}" height="${H}" fill="#000"/>${picture(art("batcomputer"), imgX, 0, 3.6, 6)}
 <rect x="${imgX - 2}" width="200" height="${H}" fill="url(#fade)"/>
 ${nm.svg}${tagline("dev · data · open to work-study 2027", cx, 222, "#B8C4E8", "#000").replace("font-size:13px", "font-size:17px")}
 <rect x="${cx - 220}" y="252" width="440" height="2" fill="#1E2A5A"/>
 ${line(290, "BUT INFORMATIQUE · DATA TRACK · IUT TOULOUSE")}${line(322, "OPEN TO WORK-STUDY · FROM FEBRUARY 2027", YELLOW, 15)}
-${lights(cx - 26, 370)}${rain(HW, H, 220, 4)}`,
+${lights(cx - 26, 370)}${rain(HW, H, 220, 4)}
+<rect class="flash" width="${HW}" height="${H}" fill="#C8D4FF"/>`,
   });
 }
 
