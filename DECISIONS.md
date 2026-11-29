@@ -1,9 +1,9 @@
 # Decisions
 
 ## 2026-11-29 — 9th round world is a Batman homage
-- **Chosen:** a Gotham-style night with the real bat emblem in the signal and a caped figure on a rooftop (all ASCII and shapes, made by code like the other worlds).
+- **Chosen:** header and footer are two frames of the 90s animated Batman (Adam's pick) turned into ASCII by `tools/image_cells.py`. The dividers are a Gotham-style night with the real bat emblem in the signal and a caped figure on a rooftop.
 - **Why:** Adam's new persona, "9th round"; he wants the Batman feel and accepts the trademark risk of the bat emblem on a public page. **Rejected:** IX in the signal instead of the bat (a first version; Adam wanted Batman).
-- **Affects:** this is the one exception to "no copyrighted art" (see the 2026-11-17 entry). If DC ever complains, swap `batPts` in `ninth.mjs` for the IX shape.
+- **Affects:** this is the one exception to "no copyrighted art" (see the 2026-11-17 entry) and to "everything is drawn by code" (the header and footer start from pictures). The source frames are not committed (`tools/art-src/`), only their ASCII. If DC ever complains, replace `tools/art/*.json` and `batPts`.
 
 ## 2026-11-23 — MeetTogether user count is typed in by hand
 - **Chosen:** a static shields.io badge (`MeetTogether users-5`), the same style as the live MusicMax one. Update the number by hand in `tools/readmes.mjs` and `README.md`.

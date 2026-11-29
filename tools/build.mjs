@@ -11,7 +11,7 @@ const scenes = {
   spirit: { header: spirit.header(), div1: spirit.header({ withName: false }), div2: spirit.constellation(), footer: spirit.footer() },
   meadow: { header: meadow.header(), div1: meadow.butterflies(), div2: meadow.sunflowers(), footer: meadow.footer() },
   midnight: { header: midnight.header(), div1: midnight.header({ withName: false }), div2: midnight.train(), footer: midnight.footer() },
-  ninth: { header: ninth.header(), div1: ninth.sweep(), div2: ninth.header({ withName: false }), footer: ninth.footer() },
+  ninth: { header: ninth.header(), div1: ninth.sweep(), div2: ninth.city(), footer: ninth.footer() },
 };
 for (const [world, parts] of Object.entries(scenes)) {
   console.log(world);

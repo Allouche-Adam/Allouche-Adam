@@ -2,10 +2,12 @@
 
 ## 2026-11-29
 - New world, **9th round**, a Batman homage (`tools/worlds/ninth.mjs`, `assets/ninth-*.svg`):
-  - A stormy gothic city at night: two skyline layers with spires and lit windows, rain, and lightning flashes.
-  - The ASCII bat signal is projected into storm clouds by a rooftop searchlight, and a caped figure crouches on a tower.
-  - "9th round" in ASCII.
-  - Divider 1 is the signal sweeping over the rooftops, divider 2 is the city without the name, and the footer reads "see you next round".
+  - The header is the caped profile against a red sun, turned into ASCII, with "Adam Allouche" and "dev · data · open to work-study 2027".
+  - The footer is the white-eyed close-up in ASCII.
+  - Dividers:
+    - The bat signal sweeping over rainy gothic rooftops.
+    - The stormy city with the signal in the clouds and a caped figure on a tower.
+  - New `tools/image_cells.py` (Pillow) turns a picture into ASCII cells (`tools/art/*.json`) that the build reads. The source pictures stay out of git (`tools/art-src/`).
   - Not on the profile yet (README.md is still meadow).
 
 ## 2026-11-23

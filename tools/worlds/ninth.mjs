@@ -1,7 +1,23 @@
-// World 5: 9th round, a Batman homage. A stormy Gotham-style night: gothic skyline,
-// rain, lightning, the bat signal projected into the clouds by a rooftop searchlight,
-// and a caped figure crouched on a ledge. The name in ASCII.
-import { hash, mix, svgDoc, asciiName, waveCss, tagline, shapesAscii, MONO, TAGLINE } from "../lib.mjs";
+// World 5: 9th round, a Batman homage.
+// Header: the caped profile against a red sun, as ASCII, with the name. Footer: the
+// white-eyed close-up, as ASCII. Dividers: a stormy gothic city with rain, lightning,
+// the bat signal in the clouds and a caped figure on a ledge.
+// The two pictures are turned into ASCII once by tools/image_cells.py (-> tools/art/*.json).
+import fs from "node:fs";
+import path from "node:path";
+import { hash, mix, svgDoc, asciiName, waveCss, tagline, shapesAscii, charLine, MONO, NAME } from "../lib.mjs";
+
+const TAG = "dev · data · open to work-study 2027";
+const art = (name) => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "..", "art", `${name}.json`), "utf8"));
+// One <text> line per row of the picture, each character in its own color.
+function picture(data, x0, y0, cw, lh) {
+  let s = "";
+  data.lines.forEach((row, r) => {
+    const cells = row.map((c) => (c ? { ch: c[0], color: c[1] } : null));
+    if (cells.some(Boolean)) s += charLine(cells, x0, y0 + (r + 0.8) * lh, cw);
+  });
+  return `<g style="font-size:${lh}px">${s}</g>`;
+}
 
 const W = 900, CW = 4.6, LH = 7.6, SKY = "#06080E";
 const CSS = `@keyframes flick{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.8}50%{opacity:1}83%{opacity:.92}85%{opacity:1}}.sig{animation:flick 5s linear infinite}
@@ -70,22 +86,30 @@ const beam = (fx, fy, cx, cy, r, id) =>
 const DEFS = (H) => `<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY}"/><stop offset="1" stop-color="#1A2233"/></linearGradient>
 <linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE680" stop-opacity=".28"/><stop offset="1" stop-color="#FFE680" stop-opacity=".05"/></linearGradient>`;
 
-export function header({ withName = true } = {}) {
-  const H = withName ? 330 : 150, base = H - 8;
-  const r = withName ? 78 : 40, cx = withName ? 700 : W * 0.62, cy = withName ? 100 : 48;
-  const rn = rain(H, withName ? 160 : 80, 1);
-  const nm = withName && asciiName({ text: "9th round", cx: 290, baseline: 130, size: 125, maxW: 460, color: "#DCE3F0" });
-  const roof = base - (withName ? 92 : 44);  // the tall tower the figure crouches on
+// Header: the caped profile against a red sun (ASCII), name and tagline on the dark left.
+export function header() {
+  const H = 330;
+  const nm = asciiName({ text: NAME, cx: 300, baseline: 140, size: 110, maxW: 520, color: "#EDE3DC" });
   return svgDoc({
-    w: W, h: H,
-    label: withName ? `9th round, Adam Allouche: ${TAGLINE}. A Batman homage: a stormy gothic city, the bat signal in the clouds, a caped figure on a rooftop.` : "A stormy gothic city at night with the bat signal in the clouds",
+    w: W, h: H, label: `${NAME}: ${TAG}. A caped silhouette in profile against a red sun.`,
+    css: waveCss("#EDE3DC", "#E0402A", 10, 3.6) + `text{${MONO}}`,
+    body: `<rect width="${W}" height="${H}" fill="#000"/>${picture(art("profile"), W - 640, 0, 3.6, 6)}
+${nm.svg}${tagline(TAG, 300, 190, "#A8968E", "#000")}`,
+  });
+}
+
+// Divider 2: the stormy gothic city, bat signal in the clouds, caped figure on a tower.
+export function city() {
+  const H = 150, base = H - 8, r = 40, cx = W * 0.62, cy = 48, rn = rain(H, 80, 1), roof = base - 44;
+  return svgDoc({
+    w: W, h: H, label: "A stormy gothic city at night with the bat signal in the clouds",
     defs: DEFS(H),
-    css: CSS + rn.css + waveCss("#DCE3F0", "#FFE680", 10, 3.6).replace(".lt{", ".nm .lt{") + `text{${MONO}}`,
-    body: `<rect width="${W}" height="${H}" fill="url(#night)"/><rect class="flash" width="${W}" height="${H}" fill="#C8D4FF"/>${clouds(H, withName ? 10 : 6, 2, H * 0.45)}
+    css: CSS + rn.css + `text{${MONO}}`,
+    body: `<rect width="${W}" height="${H}" fill="url(#night)"/><rect class="flash" width="${W}" height="${H}" fill="#C8D4FF"/>${clouds(H, 6, 2, H * 0.45)}
 ${beam(cx - 120, base - 30, cx, cy, r, "bm")}${signal(cx, cy, r, 3)}
 <g opacity=".6">${gothic(base - 10, 7, "#141B2A", "#C9A85A", H * 0.15, H * 0.4)}</g>${gothic(base, 3, "#080B12", "#E8C46A", H * 0.08, H * 0.25)}
-<rect x="${W - 150}" y="${roof}" width="72" height="${H}" fill="#04060A"/><rect x="${W - 156}" y="${roof - 4}" width="84" height="5" fill="#04060A"/>${vigilante(W - 140, roof - 4, withName ? 1.05 : 0.6)}
-${rn.svg}${nm ? `<g class="nm">${nm.svg}</g>${tagline(TAGLINE, 290, 178, "#8D97AA", SKY)}` : ""}`,
+<rect x="${W - 150}" y="${roof}" width="72" height="${H}" fill="#04060A"/><rect x="${W - 156}" y="${roof - 4}" width="84" height="5" fill="#04060A"/>${vigilante(W - 140, roof - 4, 0.6)}
+${rn.svg}`,
   });
 }
 
@@ -101,14 +125,12 @@ ${gothic(H, 9, "#080B12", "#E8C46A", 14, 40)}${rn.svg}`,
   });
 }
 
+// Footer: the white-eyed close-up in the cowl (ASCII).
 export function footer() {
-  const H = 260, r = 58, cx = W / 2, cy = 78, base = H, rn = rain(H, 120, 8);
+  const H = 420;
   return svgDoc({
-    w: W, h: H, label: "The bat signal over a rainy gothic city at night: see you next round",
-    defs: DEFS(H),
-    css: CSS + rn.css + `text{${MONO}}`,
-    body: `<rect width="${W}" height="${H}" fill="url(#night)"/><rect class="flash" width="${W}" height="${H}" fill="#C8D4FF"/>${clouds(H, 8, 8, 110)}${beam(cx + 160, base - 40, cx, cy, r, "bm")}${signal(cx, cy, r, 9)}
-<g opacity=".6">${gothic(base - 8, 11, "#141B2A", "#C9A85A", 40, 90)}</g>${gothic(base, 12, "#080B12", "#E8C46A", 20, 60)}${rn.svg}
-<text x="${cx}" y="${cy + r + 28}" text-anchor="middle" fill="#8D97AA" style="font-family:ui-monospace,Consolas,Menlo,monospace;font-size:11px;letter-spacing:3px;font-weight:400">see you next round</text>`,
+    w: W, h: H, label: "A close-up of a masked caped hero with glowing white eyes, against an orange background",
+    css: `text{${MONO}}`,
+    body: `<rect width="${W}" height="${H}" fill="#000"/>${picture(art("eyes"), 0, 0, 3.6, 6)}`,
   });
 }
