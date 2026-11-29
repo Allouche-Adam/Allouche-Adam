@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29
+- New world, **9th round** (`tools/worlds/ninth.mjs`, `assets/ninth-*.svg`):
+  - The header is a black night sky with "9th round" in ASCII and a yellow ASCII signal light with "IX" cut out of it. A searchlight beam points at the signal, which flickers into slow drifting clouds.
+  - Divider 1 is the signal sweeping across the sky. Divider 2 is the signal alone. The footer reads "see you next round".
+  - Not on the profile yet (README.md is still meadow).
+
 ## 2026-11-23
 - The MeetTogether badge now shows its user count ("MeetTogether users 5"), typed in by hand, in place of the plain "Chrome Web Store" badge.
 
