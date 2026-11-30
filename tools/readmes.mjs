@@ -155,6 +155,8 @@ export function ninthPage(base) {
     a("ninth-title-stack.svg", "what I use"), USE,
     a("ninth-title-now.svg", "right now"), NOW,
     a("ninth-footer.svg", "a masked caped hero with glowing white eyes"),
+    // Small on purpose: a quiet view counter, not one of the big buttons.
+    `<p align="right"><img src="https://hits.sh/github.com/Allouche-Adam.svg?style=flat-square&label=views&color=05070D&labelColor=2B3F9E" alt="profile views"></p>`,
   ]);
 }
 

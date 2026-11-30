@@ -1,5 +1,11 @@
 # Decisions
 
+## 2026-11-30 — Profile view counter: small hits.sh badge under the footer
+- **Chosen:** a `flat-square` hits.sh badge labelled "views", right-aligned after the footer, in the page's blue/black.
+- **Why:** Adam wanted a view count but discreet. hits.sh takes shields-style colors, so it matches the page; under the footer it stays out of the way.
+- **Rejected:** a big for-the-badge button in the link row (too loud); komarev's counter (no labelColor, so it can't match).
+- **Affects:** counts every load of the image, including Adam's own visits and refreshes, so it's a rough number, not unique visitors.
+
 ## 2026-11-29 — The profile is the 9th round page, a Batman homage
 - **Chosen:** README.md = `ninthPage` in `tools/readmes.mjs` (MAIN = "ninth"):
   - The header and footer are two frames of the 90s animated Batman (Adam's pick), turned into ASCII by `tools/image_cells.py`.

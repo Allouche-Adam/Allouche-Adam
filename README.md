@@ -81,3 +81,5 @@ Turn pictures, GIFs, videos or your webcam into colored, animated ASCII art. Fre
 - 📚 writing down every decision, so I understand my own code
 
 <img src="assets/ninth-footer.svg" alt="a masked caped hero with glowing white eyes" width="100%">
+
+<p align="right"><img src="https://hits.sh/github.com/Allouche-Adam.svg?style=flat-square&label=views&color=05070D&labelColor=2B3F9E" alt="profile views"></p>

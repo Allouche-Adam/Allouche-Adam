@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-30
+- A small "views" counter (hits.sh, flat badge in the page colors) sits bottom-right under the footer.
+
 ## 2026-11-29
 - **The profile README is now the 9th round page** (a Batman homage), replacing meadow:
   - The header is a wide strip (1400px). "Adam Allouche" is big on one line in ASCII on the left, side by side with the caped profile from the 90s animated show (also ASCII) on the right. Under the name: "dev · data · open to work-study 2027", BUT Informatique · data track · IUT Toulouse, "open to work-study · from February 2027", and blinking yellow panel lights. Weather: rain falls over the whole header, and lightning flickers every 8 seconds.
